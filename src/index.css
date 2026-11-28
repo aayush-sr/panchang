@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-obsidian: #07070f;
+  --color-indigo-night: #11122b;
+  --color-saffron: #f5a524;
+  --color-solar: #ffd166;
+  --color-lunar: #e8e6f0;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body {
+  background: var(--color-obsidian);
+  color: var(--color-lunar);
+}
