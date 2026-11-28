@@ -10,7 +10,7 @@ const DEPTHS: { id: Depth; label: string; sub: string }[] = [
 
 export function TopBar({ o }: { o: Observatory }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-white/10 bg-obsidian/85 backdrop-blur">
+    <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 border-b border-white/10 bg-obsidian/85 backdrop-blur">
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
         <div className="mr-auto">
           <h1 className="font-display text-2xl leading-none tracking-wide text-solar">
