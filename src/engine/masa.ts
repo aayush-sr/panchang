@@ -251,8 +251,14 @@ export interface SchemeMonth {
  * in Purnimanta the Krishna Paksha belongs to the NEXT month (the month ends at Purnima).
  * An Adhika month keeps its New-Moon-to-New-Moon span in both systems.
  */
-export function monthIn(jd: number, scheme: MonthScheme, ay: AyanamshaId = 'lahiri'): SchemeMonth {
-  const m = amantaMonth(jd, ay).value;
+export function monthIn(
+  jd: number,
+  scheme: MonthScheme,
+  ay: AyanamshaId = 'lahiri',
+  /** Pass a precomputed Amanta month containing `jd` to skip recomputing it. */
+  amanta?: LunarMonth,
+): SchemeMonth {
+  const m = amanta && jd >= amanta.startJd && jd < amanta.endJd ? amanta : amantaMonth(jd, ay).value;
   const paksha = elongation(jd) < 180 ? 'shukla' : 'krishna';
   if (scheme === 'amanta' || m.isAdhika) {
     return { scheme, masa: m.masa, name: m.name, isAdhika: m.isAdhika, startJd: m.startJd, endJd: m.endJd, paksha, amanta: m };
